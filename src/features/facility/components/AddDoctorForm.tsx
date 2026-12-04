@@ -359,7 +359,7 @@ export function AddDoctorForm({ onClose, onSaved, doctor }: AddDoctorFormProps) 
               />
               <span
                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition-colors duration-200 ${
-                  certificateDragOver ? 'bg-gradient-to-br from-accent-light to-accent text-white shadow-sm shadow-accent/40' : 'bg-primary-pale text-primary'
+                  certificateDragOver ? 'bg-linear-to-br from-accent-light to-accent text-white shadow-sm shadow-accent/40' : 'bg-primary-pale text-primary'
                 }`}
               >
                 <IconFileUp size={16} />
@@ -398,7 +398,7 @@ export function AddDoctorForm({ onClose, onSaved, doctor }: AddDoctorFormProps) 
         openUrl={preview === 'previous' ? doctor?.newFilePath : null}
       />
 
-      <div className="sticky -mx-5 -mb-4 mt-5 flex items-center justify-end gap-2 border-t border-divider bg-gradient-to-r from-surface to-primary-pale/20 px-5 py-3.5">
+      <div className="sticky -mx-5 -mb-4 mt-5 flex items-center justify-end gap-2 border-t border-divider bg-linear-to-r from-surface to-primary-pale/20 px-5 py-3.5">
         <Button type="button" variant="ghost" onClick={onClose} disabled={saving}>
           Cancel
         </Button>

@@ -261,9 +261,9 @@ export function FacilityEntryCard({
       </div>
 
       {outsource && (
-        <div className="space-y-3.5 rounded-lg border border-l-4 border-divider border-l-accent bg-gradient-to-br from-accent-pale/25 to-surface-variant/40 p-3.5">
+        <div className="space-y-3.5 rounded-lg border border-l-4 border-divider border-l-accent bg-linear-to-br from-accent-pale/25 to-surface-variant/40 p-3.5">
           <div className="flex items-center gap-2">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-gradient-to-br from-accent-light to-accent text-white shadow-sm shadow-accent/30">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-linear-to-br from-accent-light to-accent text-white shadow-sm shadow-accent/30">
               <IconMapPin size={13} />
             </span>
             <p className="text-xs font-semibold uppercase tracking-wide text-text-tertiary">Contact &amp; Location</p>
@@ -438,13 +438,13 @@ export function FacilityEntryCard({
       )}
 
       {outsource ? (
-        <div className="sticky  -mx-5 -mb-4 mt-5 flex items-center justify-end border-t border-divider bg-gradient-to-r from-surface to-accent-pale/20 px-5 py-3.5">
+        <div className="sticky  -mx-5 -mb-4 mt-5 flex items-center justify-end border-t border-divider bg-linear-to-r from-surface to-accent-pale/20 px-5 py-3.5">
           <Button onClick={onDone}>
             Done
           </Button>
         </div>
       ) : (
-        <div className="sticky bottom-0 -mx-5 -mb-4 mt-5 flex items-center justify-end border-t border-divider bg-gradient-to-r from-surface to-primary-pale/20 px-5 py-3.5">
+        <div className="sticky bottom-0 -mx-5 -mb-4 mt-5 flex items-center justify-end border-t border-divider bg-linear-to-r from-surface to-primary-pale/20 px-5 py-3.5">
           <Button onClick={onDone}>
             Done
           </Button>

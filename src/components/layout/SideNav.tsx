@@ -94,7 +94,7 @@ function SideNavItem({
           collapsed ? 'justify-center' : ''
         } ${
           isActive
-            ? 'bg-gradient-to-r from-primary-pale to-accent-pale/60 text-primary-dark'
+            ? 'bg-linear-to-r from-primary-pale to-accent-pale/60 text-primary-dark'
             : 'text-text-secondary hover:bg-surface-variant hover:text-text-primary'
         }`
       }
@@ -102,7 +102,7 @@ function SideNavItem({
       {({ isActive }) => (
         <>
           {isActive && (
-            <span className="absolute inset-y-1 left-0 w-[3px] rounded-full bg-gradient-to-b from-accent to-primary" />
+            <span className="absolute inset-y-1 left-0 w-0.75 rounded-full bg-linear-to-b from-accent to-primary" />
           )}
           <LinkIcon
             size={18}

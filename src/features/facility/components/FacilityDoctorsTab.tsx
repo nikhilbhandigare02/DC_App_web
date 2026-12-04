@@ -217,7 +217,7 @@ export function FacilityDoctorsTab() {
 
   return (
     <Panel noPadding>
-      <div className="flex items-center justify-between gap-3 border-b border-divider bg-gradient-to-r from-primary-pale/30 to-transparent px-4 py-3.5">
+      <div className="flex items-center justify-between gap-3 border-b border-divider bg-linear-to-r from-primary-pale/30 to-transparent px-4 py-3.5">
         {showSearch ? (
           <input
             autoFocus
@@ -228,7 +228,7 @@ export function FacilityDoctorsTab() {
           />
         ) : (
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-primary-light to-primary text-white shadow-sm shadow-primary/40">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-linear-to-br from-primary-light to-primary text-white shadow-sm shadow-primary/40">
               <IconStethoscope size={18} />
             </span>
             <div>
@@ -266,7 +266,7 @@ export function FacilityDoctorsTab() {
 
       {error && !loading ? (
         <div className="flex items-center gap-3 px-4 py-8">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-error-pale to-error/20 text-error shadow-sm shadow-error/20">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-error-pale to-error/20 text-error shadow-sm shadow-error/20">
             <IconWarning size={16} />
           </span>
           <div className="flex-1">
@@ -287,7 +287,7 @@ export function FacilityDoctorsTab() {
           isLoading={loading}
           emptyState={
             <div className="flex flex-col items-center gap-2 py-4">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-primary-pale to-accent-pale/60 text-primary">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-br from-primary-pale to-accent-pale/60 text-primary">
                 <IconStethoscope size={18} />
               </span>
               <p className="text-sm font-medium text-text-primary">No doctors added yet</p>

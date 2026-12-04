@@ -29,7 +29,7 @@ export function FacilityPage() {
 
   return (
     <div className="relative">
-      <div className="pointer-events-none absolute -top-6 left-0 right-0 -z-10 h-28 bg-gradient-to-b from-primary-pale/50 via-accent-pale/20 to-transparent" />
+      <div className="pointer-events-none absolute -top-6 left-0 right-0 -z-10 h-28 bg-linear-to-b from-primary-pale/50 via-accent-pale/20 to-transparent" />
 
       <PageHeader title="Facility" description="Manage empanelled doctors and this diagnostic centre's configuration." />
 
