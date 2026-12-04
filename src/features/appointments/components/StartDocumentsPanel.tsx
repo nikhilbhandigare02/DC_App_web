@@ -39,7 +39,7 @@ interface StartDocumentsPanelProps {
 /**
  * What "Start" shows inside the appointment dialog (no navigation): the
  * Client Photo and ID Proof pickers. Client Photo is camera-only, ID Proof
- * takes camera or gallery, and every image is geo-tagged. Picked files are
+ * takes camera or gallery, and only Client Photo is geo-tagged. Picked files are
  * only staged here — "Complete Test Checklist" uploads them all through the
  * document-upload API.
  */

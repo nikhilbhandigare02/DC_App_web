@@ -232,7 +232,7 @@ function ConfirmPreviewModal({ file, onDecide }: { file: File; onDecide: (keep: 
  * Picking Client Photo / ID Proof files with geo-tagging, the browser version
  * of the mobile app's `GeoDocumentPicker`:
  *  - Client Photo: camera only, cropped, then geo-tagged.
- *  - ID Proof: camera (cropped) or gallery (both geo-tagged) or a PDF (can't be tagged).
+ *  - ID Proof: camera (cropped), gallery or a PDF — no geo-tag.
  * Every file goes through a "Use / Discard" preview first. Render [pickerUi]
  * once in the component that uses it.
  */
@@ -291,13 +291,16 @@ export function useGeoDocumentPicker(): {
     return keep ? file : null;
   }
 
-  async function captureFromCamera(): Promise<File | null> {
-    if (!(await ensureLocation())) return null;
+  async function captureFromCamera(geoTag = true): Promise<File | null> {
+    if (geoTag && !(await ensureLocation())) return null;
     const shot = await ask<Blob | null>((resolve) => ({ kind: 'camera', resolve }));
     if (!shot) return null;
     // Crop first, so the geo stamp is drawn on the cropped photo. Retake / close = discard the capture.
     const blob = await ask<Blob | null>((resolve) => ({ kind: 'crop', blob: shot, resolve }));
-    return blob ? tag(blob) : null;
+    if (!blob) return null;
+    // ID Proof is not geo-tagged: use the photo as is.
+    if (!geoTag) return new File([blob], `photo_${Date.now()}.jpg`, { type: 'image/jpeg' });
+    return tag(blob);
   }
 
   async function pickClientPhoto(): Promise<File | null> {
@@ -311,10 +314,10 @@ export function useGeoDocumentPicker(): {
     if (source === 'pdf') {
       file = await pickLocalFile('.pdf,application/pdf');
     } else if (source === 'camera') {
-      file = await captureFromCamera();
+      file = await captureFromCamera(false);
     } else {
       const picked = await pickLocalFile('image/jpeg,image/png,.jpg,.jpeg,.png');
-      if (picked && (await ensureLocation())) file = await tag(picked);
+      file = picked; // ID Proof is not geo-tagged
     }
     return confirm(file);
   }
@@ -336,7 +339,7 @@ export function useGeoDocumentPicker(): {
               Choose from gallery
             </Button>
             <Button variant="secondary" onClick={() => step.resolve('pdf')}>
-              Choose PDF (no geo-tag)
+              Choose PDF
             </Button>
           </div>
         </Modal>

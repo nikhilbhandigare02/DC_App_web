@@ -8,6 +8,7 @@ import { ApiError } from '../../lib/apiClient';
 import { toast } from '../../lib/toast';
 import { useAuthStore } from '../../store/authStore';
 import { pickString } from '../../utils/pick';
+import { validateNewPassword, PASSWORD_RULES } from '../../utils/passwordPolicy';
 
 /**
  * Ports `change_password_screen.dart` / `widgets/auth/change_password_form.dart`.
@@ -30,7 +31,10 @@ export function ChangePassword() {
     const next: typeof errors = {};
     if (!currentPassword) next.current = 'Current password is required';
     if (!newPassword) next.newPassword = 'Password is required';
-    else if (newPassword.length < 6) next.newPassword = 'Password must be at least 6 characters';
+    else {
+      const policy = validateNewPassword(newPassword, username);
+      if (policy) next.newPassword = policy;
+    }
     if (!confirmPassword) next.confirm = 'Please confirm your password';
     else if (confirmPassword !== newPassword) next.confirm = 'Passwords do not match';
     setErrors(next);
@@ -86,6 +90,7 @@ export function ChangePassword() {
           />
           <PasswordInput
             label="New Password"
+            hint={PASSWORD_RULES}
             placeholder="Enter new password"
             autoComplete="new-password"
             value={newPassword}

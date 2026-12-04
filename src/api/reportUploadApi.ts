@@ -3,7 +3,7 @@
  * `lib/repository/report_upload_repository.dart`.
  */
 
-import { apiPostEncryptedSession, apiPostMultipart } from '../lib/apiClient';
+import { apiPostEncryptedMultipartSession, apiPostEncryptedSession, apiPostMultipart } from '../lib/apiClient';
 import { getUserData } from '../lib/storage';
 import { pick, pickString } from '../utils/pick';
 import { ddlOptionsFromResponse } from './ddlApi';
@@ -465,10 +465,17 @@ export async function saveMissedAppointment(params: {
   recallDate?: string;
   /** HH:mm — Recall Later only. */
   recallTime?: string;
+  /** Yes/No lookup id — Home Visit only. */
+  technicianVisited?: number;
+  /** Camera-only geo-tagged photo — technician visited = Yes. Sent in the same multipart request. */
+  geoPhoto?: File | null;
 }): Promise<void> {
-  const { caseId, appointmentId, statusId, subStatusId, remarks, recallDate, recallTime } = params;
+  const { caseId, appointmentId, statusId, subStatusId, remarks, recallDate, recallTime, technicianVisited, geoPhoto } =
+    params;
   const isRecall = Boolean(recallDate && recallTime);
-  const response = await apiPostEncryptedSession<Record<string, unknown>>(SAVE_FOLLOW_UP_ENDPOINT, {
+  // SaveFollowUpCaseDetails is multipart: the encrypted payload plus the optional `geoTagScreenshot` file.
+  // The backend stores it under TechnicianVisitedGeoTag\<year>\<month>\<day>\<case>\<appointment>\DC.
+  const payload = {
     case_registration_mast_id: caseId,
     appointmentId,
     appointment_status: 27,
@@ -478,6 +485,9 @@ export async function saveMissedAppointment(params: {
     remarks: remarks ?? '',
     new_dc_provider_id: storedDcProviderId(),
     appointment_slot: '',
+    ...(technicianVisited != null ? { technician_visited: technicianVisited } : {}),
+    // The backend checks this against the uploaded file's name.
+    ...(geoPhoto ? { geotag_original_file_name: geoPhoto.name } : {}),
     Appointments: [
       {
         Status: statusId,
@@ -492,7 +502,12 @@ export async function saveMissedAppointment(params: {
         PackageTests: [],
       },
     ],
-  });
+  };
+  const response = await apiPostEncryptedMultipartSession<Record<string, unknown>>(
+    SAVE_FOLLOW_UP_ENDPOINT,
+    payload,
+    geoPhoto ? { geoTagScreenshot: geoPhoto } : undefined,
+  );
 
   if (response && typeof response === 'object' && pick<boolean>(response, 'success', 'Success') === false) {
     throw new Error(pickString(response, 'message', 'Message') || 'Could not save. Please try again.');
@@ -520,7 +535,8 @@ export async function saveShowFollowUp(params: {
   if (remainingTests.length > 0 && !recallStatus) throw new Error('Recall status not found.');
   const dcProviderId = storedDcProviderId();
   if (remainingTests.length > 0 && dcProviderId <= 0) throw new Error('Provider ID not found. Please login again.');
-  const response = await apiPostEncryptedSession<Record<string, unknown>>(SAVE_FOLLOW_UP_ENDPOINT, {
+  // SaveFollowUpCaseDetails is multipart (no file for a Show).
+  const response = await apiPostEncryptedMultipartSession<Record<string, unknown>>(SAVE_FOLLOW_UP_ENDPOINT, {
     case_registration_mast_id: caseId,
     appointmentId,
     appointment_status: 26,

@@ -532,7 +532,7 @@ export function ClientInformationPage() {
 
   /** Just stages the chosen file locally — nothing is sent until its row's own "Upload" button is clicked. */
   async function handlePickDoc(doc: string, isClientPhoto: boolean) {
-    // Client Photo: camera only. ID Proof: camera, gallery or PDF. Images are geo-tagged.
+    // Client Photo: camera only. ID Proof: camera, gallery or PDF. Only Client Photo is geo-tagged.
     const file = isClientPhoto ? await pickClientPhoto() : await pickIdProof();
     if (!file) return;
     const isEdit = Boolean(docFiles[doc]);

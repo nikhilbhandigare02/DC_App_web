@@ -9,6 +9,7 @@ import { login } from '../../api/authApi';
 import { ApiError } from '../../lib/apiClient';
 import { toast } from '../../lib/toast';
 import { useAuthStore } from '../../store/authStore';
+import { LOGIN_FAILURE_MESSAGE } from '../../utils/passwordPolicy';
 
 /** Ports `login_screen_web.dart` / `widgets/auth/login_form.dart`. */
 export function Login() {
@@ -24,7 +25,6 @@ export function Login() {
     const next: typeof errors = {};
     if (!username.trim()) next.username = 'Username is required';
     if (!password) next.password = 'Password is required';
-    else if (password.length < 4) next.password = 'Password must be at least 4 characters';
     setErrors(next);
     const firstError = next.username ?? next.password;
     if (firstError) toast.error(firstError);
@@ -62,7 +62,17 @@ export function Login() {
         navigate('/home', { replace: true });
       }
     } catch (err) {
-      const message = err instanceof ApiError ? err.message : 'Login failed.';
+      // Any wrong username / password shows one common message (nothing about which one was wrong).
+      const wrongCredentials = err instanceof ApiError && (err.status === 400 || err.status === 401 || err.status === 404);
+      // The backend adds "N attempt(s) remaining" to the message; keep it. Anything else becomes the common message.
+      const message =
+        err instanceof ApiError && wrongCredentials && err.message.startsWith(LOGIN_FAILURE_MESSAGE)
+          ? err.message
+          : wrongCredentials
+            ? LOGIN_FAILURE_MESSAGE
+            : err instanceof ApiError
+              ? err.message
+              : 'Login failed.';
       toast.error(message);
     } finally {
       setIsSubmitting(false);

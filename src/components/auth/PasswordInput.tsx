@@ -6,14 +6,17 @@ import { EyeIcon, EyeOffIcon, LockIcon } from './icons';
 interface PasswordInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'id'> {
   label: string;
   error?: string;
+  /** Small helper text shown under the field. */
+  hint?: string;
 }
 
 /** Password field with a show/hide toggle, reused across every auth form. */
-export function PasswordInput({ label, error, ...inputProps }: PasswordInputProps) {
+export function PasswordInput({ label, error, hint, ...inputProps }: PasswordInputProps) {
   const [visible, setVisible] = useState(false);
   const id = useId();
 
   return (
+    <div className="flex flex-col gap-1">
     <TextField
       id={id}
       label={label}
@@ -34,5 +37,7 @@ export function PasswordInput({ label, error, ...inputProps }: PasswordInputProp
       }
       {...inputProps}
     />
+    {hint && !error && <p className="text-[11px] leading-snug text-text-tertiary">{hint}</p>}
+    </div>
   );
 }

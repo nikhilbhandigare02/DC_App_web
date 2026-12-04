@@ -1,3 +1,4 @@
+import { validateNewPassword, PASSWORD_RULES } from '../../utils/passwordPolicy';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { AuthFormCard } from '../../components/auth/AuthFormCard';
@@ -34,7 +35,10 @@ export function SetNewPassword() {
   function validate(): boolean {
     const next: typeof errors = {};
     if (!password) next.password = 'Password is required';
-    else if (password.length < 6) next.password = 'Password must be at least 6 characters';
+    else {
+      const policy = validateNewPassword(password);
+      if (policy) next.password = policy;
+    }
     if (!confirmPassword) next.confirm = 'Please confirm your password';
     else if (confirmPassword !== password) next.confirm = 'Passwords do not match';
     setErrors(next);
@@ -72,6 +76,7 @@ export function SetNewPassword() {
       <form className="flex flex-col gap-5" onSubmit={handleSubmit} noValidate>
         <PasswordInput
           label="New Password"
+          hint={PASSWORD_RULES}
           placeholder="Enter new password"
           autoComplete="new-password"
           value={password}
